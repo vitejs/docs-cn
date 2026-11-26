@@ -340,6 +340,31 @@ export default defineConfig({
 
 除 `builder.buildApp` 配置选项外，插件也可以定义 `buildApp` 钩子来参与应用构建。配置选项与插件钩子按固定顺序运行：顺序为 `'pre'` 或 `null` 的钩子最先运行，随后运行已配置的 `builder.buildApp`，最后运行顺序为 `'post'` 的钩子。在钩子中，可以通过 `environment.isBuilt` 判断某个环境是否已经构建，从而避免重复构建。
 
+### 使用 `environment.manifest` 访问构建清单 {#accessing-the-build-manifest-with-environment-manifest}
+
+环境构建完成后，其 [构建清单](/config/build-options#build-manifest) 即可通过 `environment.manifest` 访问。这使得插件可以在 `buildApp` 钩子中直接读取某个已构建环境的清单，而无需写入再读取文件系统。例如，一种常见模式是使用清单将 server 环境中产生的资源移动到 client bundle 中。
+
+无论 [`build.manifest`](/config/build-options#build-manifest) 选项如何设置，清单都会被填充，该选项只控制是否将清单文件写入磁盘。每个环境都有各自的清单。
+
+```js [vite.config.js]
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  plugins: [
+    {
+      name: 'read-manifest',
+      async buildApp(builder) {
+        const client = builder.environments.client
+        if (!client.isBuilt) {
+          await builder.build(client)
+        }
+        console.log('client manifest', client.manifest)
+      },
+    },
+  ],
+})
+```
+
 ### 使用 `createBuilder` 以编程方式构建 {#building-programmatically-with-createbuilder}
 
 要从自己的代码中触发应用构建，请使用 `createBuilder`，而不是独立的 `build` 函数。`createBuilder` 在构建阶段相当于 `createServer`：它会解析配置并返回一个 `ViteBuilder`，其 `buildApp` 方法可构建所有已配置的环境。也可以使用 `builder.build(environment)` 单独构建某个环境。

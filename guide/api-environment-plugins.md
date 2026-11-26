@@ -37,6 +37,35 @@ Vite 服务器有一个共享的插件管道，但在处理模块时，它总是
   }
 ```
 
+## 注册安全模块 {#registering-safe-modules}
+
+开发时，插件可以调用 `this.environment.addSafeModule(id)`，允许一个已解析的模块 ID 在 [`server.fs.allow`](/config/server-options#server-fs-allow) 之外加载。
+
+对于文件系统模块，传入一个规范化的绝对路径，可以带有查询参数。请使用 Vite 的 `normalizePath` 工具来规范化文件系统路径。该方法会同时注册完整 ID 以及移除了查询参数和哈希的路径。其他查询参数的变体必须单独注册。
+
+当插件添加了 Vite 无法通过导入分析发现的引用时，请在同一个 `transform` 钩子中注册被引用的 ID。这样，被引用的模块在稍后被请求时就能通过访问检查。
+
+```ts
+import type { Plugin } from 'vite'
+
+// runtimeId 是一个规范化的绝对路径，可以带有查询参数。
+// runtimeUrl 是要插入到转换后代码中的 URL。
+function runtimePlugin(runtimeId: string, runtimeUrl: string): Plugin {
+  return {
+    name: 'plugin-runtime',
+    transform: {
+      filter: { code: '__RUNTIME_URL__' },
+      handler(code) {
+        if (this.environment.mode === 'dev') {
+          this.environment.addSafeModule(runtimeId)
+        }
+        return code.replaceAll('__RUNTIME_URL__', JSON.stringify(runtimeUrl))
+      },
+    },
+  }
+}
+```
+
 ## 使用钩子注册新环境 {#registering-new-environments-using-hooks}
 
 插件可以在 `config` 钩子中添加新环境。例如，[RSC 支持](/plugins/#vitejs-plugin-rsc) 使用一个额外的环境来拥有一个带有 `react-server` 条件的独立模块图：
