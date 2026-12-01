@@ -319,7 +319,8 @@ document.getElementById('foo').className = applyColor
 
 ```bash
 # .scss 和 .sass
-npm add -D sass-embedded # 或 sass
+npm add -D sass-embedded # 推荐使用，性能更好
+npm add -D sass # 若平台不受支持
 
 # .less
 npm add -D less
@@ -678,12 +679,50 @@ console.log(add(1, 2)) // 3
 
 此行为遵循 [WebAssembly/ES 模块集成提案](https://github.com/WebAssembly/esm-integration)。由于 WebAssembly 模块是异步实例化的，直接导入的 `.wasm` 文件会作为异步模块运行，并要求支持顶层 `await`。
 
+模块会在启用 [JS String Builtins](https://github.com/WebAssembly/js-string-builtins) 和 [Imported String Constants](https://github.com/WebAssembly/js-string-builtins) 提案的情况下编译，与 WebAssembly/ES 模块集成加载器的行为一致。
+
 ::: tip TypeScript 支持
 
 由于 `.wasm` 文件的类型未知，TypeScript 会报告类似 `Module '"*.wasm"' has no exported member 'add'` 的错误。要解决此问题，请在 `tsconfig.json` 中启用 [`allowArbitraryExtensions`](https://www.typescriptlang.org/tsconfig/#allowArbitraryExtensions)，并在 `.wasm` 文件旁创建声明文件。启用 `allowArbitraryExtensions` 后，TypeScript 在解析 `.wasm` 导入时会查找名为 `{filename}.d.wasm.ts` 的声明文件。例如，对于 `add.wasm`，请创建 `add.d.wasm.ts`：
 
 ```ts [add.d.wasm.ts]
 export function add(a: number, b: number): number
+```
+
+:::
+
+::: details 源阶段导入支持
+
+#### 源阶段导入 {#source-phase-imports}
+
+ESM 集成提案还为 `.wasm` 文件定义了 [源阶段导入](https://github.com/tc39/proposal-source-phase-imports)，它直接给出编译后的 [`WebAssembly.Module`](https://developer.mozilla.org/en-US/docs/WebAssembly/JavaScript_interface/Module) 而不进行实例化，将实例化完全交给你。这是掌控实例化过程的标准方式，待 [TypeScript 7.1](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/#source-phase-imports) 发布稳定版后，它将成为 [`?init`](#manual-initialization) 的推荐替代方案：
+
+```js
+import source mod from './example.wasm'
+
+// `mod` 是一个 `WebAssembly.Module`；可以在任何需要的时候（以任何方式）实例化它
+const instance = await WebAssembly.instantiate(mod)
+instance.exports.test()
+```
+
+由于 `WebAssembly.Instance` 由你掌控，你可以提供模块自身所需的导入，并按需实例化任意多次：
+
+```js
+import source mod from './example.wasm'
+
+const instance = await WebAssembly.instantiate(mod, {
+  './imports.js': {
+    someFunc: () => {
+      /* ... */
+    },
+  },
+})
+```
+
+动态形式同样会解析为 `WebAssembly.Module`：
+
+```js
+const mod = await import.source('./example.wasm')
 ```
 
 :::
@@ -723,7 +762,7 @@ init({
 
 ::: warning SSR 构建仅支持与 Node.js 兼容的运行时
 
-由于缺少通用的文件加载方式，直接导入 `.wasm` 和使用 `.wasm?init` 的内部实现都依赖 `node:fs` 模块。这意味着在 SSR 构建中，这些功能仅适用于与 Node.js 兼容的运行时。
+由于缺少通用的文件加载方式，直接导入 `.wasm`、源阶段导入以及使用 `.wasm?init` 的内部实现都依赖 `node:fs` 模块。这意味着在 SSR 构建中，这些功能仅适用于与 Node.js 兼容的运行时。
 
 :::
 

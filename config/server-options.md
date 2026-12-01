@@ -311,7 +311,7 @@ export default defineConfig({
 
 文件系统监视器选项传递给 [chokidar](https://github.com/paulmillr/chokidar/tree/3.6.0#api)。
 
-启用 bundled-dev 模式时，也接受 [Rolldown 监视选项](https://rolldown.rs/reference/InputOptions.watch)（例如 `usePolling`、`pollInterval`、`useDebounce`、`debounceDuration`、`include` 和 `exclude`）。仅限 chokidar 的选项仍由 chokidar 监视器使用，它会继续监视模块图之外的文件，例如配置文件依赖项和环境文件。
+启用 bundled-dev 模式时，也接受 [Rolldown 监视选项](https://rolldown.rs/reference/InputOptions.watch)（例如 `watcher.usePolling`、`watcher.pollInterval`、`watcher.useDebounce`、`watcher.debounceDuration`、`include` 和 `exclude`）。仅限 chokidar 的选项仍由 chokidar 监视器使用，它会继续监视模块图之外的文件，例如配置文件依赖项和环境文件。
 
 Vite 服务器的文件监听器默认会监听 `root` 目录，同时会跳过 `.git/`、`node_modules/`、`test-results/`，以及 Vite 的 `cacheDir` 和 `build.outDir` 这些目录。当监听到文件更新时，Vite 会应用 HMR 并且只在需要时更新页面。
 
@@ -378,16 +378,18 @@ createServer()
 
 ## server.fs.strict {#server-fs-strict}
 
-- **类型：** `boolean`
-- **默认值：** `true` (自 Vite 2.7 起默认启用)
+- **类型：** `boolean | 'extended'`
+- **默认值：** `true`（自 Vite 2.7 起默认启用）
 
 限制为工作区 root 路径以外的文件的访问。
+
+设置为 `'extended'` 时，还会对插件所 `load` 的模块应用访问检查，以 `\0` 开头的模块 ID 除外。
 
 ## server.fs.allow {#server-fs-allow}
 
 - **类型：** `string[]`
 
-限制哪些文件可以通过 `/@fs/` 路径提供服务。当 `server.fs.strict` 设置为 true 时，访问这个目录列表外的文件将会返回 403 结果。
+限制哪些文件可以通过 `/@fs/` 路径提供服务。当 `server.fs.strict` 设置为 `true` 或 `'extended'` 时，访问此目录列表外的文件（由允许的文件导入的除外）将会返回 403 结果。
 
 可以提供目录和文件。
 
@@ -437,6 +439,8 @@ export default defineConfig({
 - **默认值：** `['.env', '.env.*', '*.{crt,pem,key,p12,pfx,cer,der}', '.npmrc', '.yarnrc.yml', '**/.git/**']`
 
 用于限制 Vite 开发服务器提供敏感文件的黑名单。这会比 [`server.fs.allow`](#server-fs-allow) 选项的优先级更高。同时还支持 [picomatch 模式](https://github.com/micromatch/picomatch#globbing-features)。
+
+设置此选项会完全替换默认列表。如需保留默认模式，请将其一并包含在自定义列表中。
 
 ::: tip NOTE
 
