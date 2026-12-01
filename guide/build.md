@@ -50,6 +50,8 @@
 
 :::
 
+在使用 IIFE 或 UMD 等格式的浏览器构建中，Vite 可以将 `document.baseURI` 用作解析相对资源 URL 时的回退基础路径。因此，HTML 中的 `<base href>` 可能会影响这些 URL 最终解析到的位置。请确保文档的 base 始终处于你的应用控制之下。
+
 ## 自定义构建 {#customizing-the-build}
 
 构建过程可以通过多种 [构建配置选项](/config/#build-options) 来自定义构建。具体来说，你可以通过 `build.rolldownOptions` 直接调整底层的 [Rolldown 选项](https://rolldown.rs/reference/)：

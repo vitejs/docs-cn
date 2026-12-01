@@ -1,5 +1,9 @@
 # 命令行接口 {#command-line-interface}
 
+## 进程锁 {#process-locks}
+
+`vite`、`vite build` 和 `vite preview` 命令会在 [`cacheDir`](/config/shared-options#cachedir) 的 `lock` 子目录中创建锁文件。如果该锁属于另一个正在运行且命令、项目根目录、配置文件和模式均相同的进程，Vite 会直接退出。若要运行另一个实例，请传入 `--bypass-lock`。
+
 ## 开发服务器 {#dev-server}
 
 ### `vite` {#vite}
@@ -23,11 +27,12 @@ vite [root]
 | `--strictPort`            | 如果指定的端口已在使用中，则退出 (`boolean`)                                                  |
 | `--force`                 | 强制优化器忽略缓存并重新构建 (`boolean`)                                                      |
 | `--experimentalBundle`    | 使用实验性的全量打包模式（此模式仍处于高度实验阶段）(`boolean`)                              |
+| `--bypass-lock`           | 允许与该项目的另一个 Vite 进程同时运行 (`boolean`)                                            |
 | `-c, --config <file>`     | 使用指定的配置文件 (`string`)                                                                 |
 | `--base <path>`           | 公共基础路径（默认为：`/`）(`string`)                                                         |
 | `-l, --logLevel <level>`  | info \| warn \| error \| silent (`string`)                                                    |
 | `--clearScreen`           | 允许或禁用打印日志时清除屏幕 (`boolean`)                                                      |
-| `--configLoader <loader>` | 使用 `bundle` 来采用 Rolldown 打包配置，或是 `runner`（实验性）来在运行时处理，或是 `native`（实验性）来使用原生运行时加载，默认是 `bundle` |
+| `--configLoader <loader>` | 使用 `bundle` 来采用 Rolldown 打包配置，或是 `native` 来使用原生运行时加载，默认是 `bundle` |
 | `--profile [name]`        | 启动内置的 Node.js 调试器，并将性能分析文件写入 `<name>.cpuprofile`（查看 [性能瓶颈](/guide/troubleshooting#performance-bottlenecks)）(`boolean \| string`) |
 | `-d, --debug [feat]`      | 显示调试日志 (`string \| boolean`)                                                            |
 | `-f, --filter <filter>`   | 过滤调试日志 (`string`)                                                                       |
@@ -62,11 +67,12 @@ vite build [root]
 | `--ssrManifest [name]`         | 构建后生成 SSR manifest.json 文件 (`boolean \| string`)                                                                                                                         |
 | `--emptyOutDir`                | 若输出目录在根目录外，强制清空输出目录 (`boolean`)                                                                                                                              |
 | `-w, --watch`                  | 在磁盘中模块发生变化时，重新构建 (`boolean`)                                                                                                                                    |
+| `--bypass-lock`                | 允许与该项目的另一个 Vite 进程同时运行 (`boolean`)                                                                                                                              |
 | `-c, --config <file>`          | 使用指定的配置文件 (`string`)                                                                                                                                                   |
 | `--base <path>`                | 公共基础路径（默认为：`/`）(`string`)                                                                                                                                           |
 | `-l, --logLevel <level>`       | info \| warn \| error \| silent (`string`)                                                                                                                                      |
 | `--clearScreen`                | 允许或禁用打印日志时清除屏幕 (`boolean`)                                                                                                                                        |
-| `--configLoader <loader>`      | 使用 `bundle` 来采用 Rolldown 打包配置，或是 `runner`（实验性）来在运行时处理，或是 `native`（实验性）来使用原生运行时加载，默认是 `bundle`                                     |
+| `--configLoader <loader>`      | 使用 `bundle` 来采用 Rolldown 打包配置，或是 `native` 来使用原生运行时加载，默认是 `bundle`                                                                                     |
 | `--profile [name]`             | 启动内置的 Node.js 调试器，并将性能分析文件写入 `<name>.cpuprofile`（查看 [性能瓶颈](/guide/troubleshooting#performance-bottlenecks)）(`boolean \| string`) |
 | `-d, --debug [feat]`           | 显示调试日志 (`string \| boolean`)                                                                                                                                              |
 | `-f, --filter <filter>`        | 过滤调试日志 (`string`)                                                                                                                                                         |
@@ -97,7 +103,7 @@ vite optimize [root]
 | `--base <path>`           | 公共基础路径（默认为：`/`）(`string`)                                                                                                      |
 | `-l, --logLevel <level>`  | info \| warn \| error \| silent (`string`)                                                                                                 |
 | `--clearScreen`           | 允许或禁用打印日志时清除屏幕 (`boolean`)                                                                                                   |
-| `--configLoader <loader>` | 使用 `bundle` 来采用 Rolldown 打包配置，或是 `runner`（实验性）来在运行时处理，或是 `native`（实验性）来使用原生运行时加载，默认是 `bundle` |
+| `--configLoader <loader>` | 使用 `bundle` 来采用 Rolldown 打包配置，或是 `native` 来使用原生运行时加载，默认是 `bundle`                                                |
 | `-d, --debug [feat]`      | 显示调试日志 (`string \| boolean`)                                                                                                         |
 | `-f, --filter <filter>`   | 过滤调试日志 (`string`)                                                                                                                    |
 | `-m, --mode <mode>`       | 设置环境模式 (`string`)                                                                                                                    |
@@ -124,11 +130,12 @@ vite preview [root]
 | `--strictPort`            | 如果指定的端口已在使用中，则退出 (`boolean`)                                                                                               |
 | `--open [path]`           | 启动时打开浏览器 (`boolean \| string`)                                                                                                     |
 | `--outDir <dir>`          | 输出目录（默认为：`dist`） (`string`)                                                                                                        |
+| `--bypass-lock`           | 允许与该项目的另一个 Vite 进程同时运行 (`boolean`)                                                                                          |
 | `-c, --config <file>`     | 使用指定的配置文件 (`string`)                                                                                                              |
 | `--base <path>`           | 公共基础路径（默认为：`/`）(`string`)                                                                                                      |
 | `-l, --logLevel <level>`  | info \| warn \| error \| silent (`string`)                                                                                                 |
 | `--clearScreen`           | 允许或禁用打印日志时清除屏幕 (`boolean`)                                                                                                   |
-| `--configLoader <loader>` | 使用 `bundle` 来采用 Rolldown 打包配置，或是 `runner`（实验性）来在运行时处理，或是 `native`（实验性）来使用原生运行时加载，默认是 `bundle` |
+| `--configLoader <loader>` | 使用 `bundle` 来采用 Rolldown 打包配置，或是 `native` 来使用原生运行时加载，默认是 `bundle`                                                |
 | `-d, --debug [feat]`      | 显示调试日志 (`string \| boolean`)                                                                                                         |
 | `-f, --filter <filter>`   | 过滤调试日志 (`string`)                                                                                                                    |
 | `-m, --mode <mode>`       | 设置环境模式 (`string`)                                                                                                                    |

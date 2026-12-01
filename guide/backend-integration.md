@@ -162,6 +162,14 @@
       */
      isDynamicEntry?: boolean
      /**
+      * 该代码块是否属于某个 web worker bundle
+      */
+     isWorker?: boolean
+     /**
+      * 该代码块是否为某个 web worker bundle 的入口点
+      */
+     isWorkerEntry?: boolean
+     /**
       * 该代码块静态导入的代码块列表
       *
       * 这些值是 manifest 中的键。此字段仅在 JS 代码块中存在。
@@ -180,6 +188,7 @@
    - **Entry chunks**：由 [`build.rolldownOptions.input`](https://rolldown.rs/reference/InputOptions.input#input) 中指定的文件生成。这些代码块的 `isEntry` 属性设置为 `true`，其键值是相对于项目根目录的 src 路径。
    - **Dynamic entry chunks**：由动态导入生成。这些代码块的 `isDynamicEntry` 属性设置为 `true`，其键值是相对于项目根目录的 src 路径。
    - **Non-entry chunks**：其键值是生成文件的基本名称加上前缀 `_`。
+   - **Worker chunks**：由导入的 web worker 生成。这些代码块的 `isWorker` 属性设置为 `true`。worker 入口代码块的 `isWorkerEntry` 属性也会设置为 `true`。其键值是生成的文件名加上前缀 `_worker_`。
    - **Asset chunks**：由导入的资源（例如图片、字体）生成。其键值是相对于项目根目录的 src 路径。
    - **CSS 文件**：当 [`build.cssCodeSplit`](/config/build-options.md#build-csscodesplit) 为 `false` 时，将生成一个带有 `style.css` 键的 CSS 文件。当 `build.cssCodeSplit` 不为 `false` 时，键的生成方式与 JS 代码块类似（即，入口代码块不带 `_` 前缀，非入口代码块带 `_` 前缀）。
 
