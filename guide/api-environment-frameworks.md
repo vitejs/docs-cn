@@ -340,7 +340,36 @@ export default defineConfig({
 
 除 `builder.buildApp` 配置选项外，插件也可以定义 `buildApp` 钩子来参与应用构建。配置选项与插件钩子按固定顺序运行：顺序为 `'pre'` 或 `null` 的钩子最先运行，随后运行已配置的 `builder.buildApp`，最后运行顺序为 `'post'` 的钩子。在钩子中，可以通过 `environment.isBuilt` 判断某个环境是否已经构建，从而避免重复构建。
 
+<<<<<<< HEAD
 ### 使用 `environment.manifest` 访问构建清单 {#accessing-the-build-manifest-with-environment-manifest}
+=======
+### Accessing the build manifest with `environment.manifest`
+
+Once an environment has been built, its [build manifest](/config/build-options#build-manifest) is available on `environment.manifest`. This lets a plugin read the manifest of an already built environment directly in the `buildApp` hook, without having to write to and read from the file system. It is a common pattern, for example, to use the manifest to move assets emitted in a server environment to the client bundle.
+
+The manifest is populated regardless of the [`build.manifest`](/config/build-options#build-manifest) option, which only controls whether the manifest file is written to disk. Each environment has its own manifest.
+
+```js [vite.config.js]
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  plugins: [
+    {
+      name: 'read-manifest',
+      async buildApp(builder) {
+        const client = builder.environments.client
+        if (!client.isBuilt) {
+          await builder.build(client)
+        }
+        console.log('client manifest', client.manifest)
+      },
+    },
+  ],
+})
+```
+
+### Building programmatically with `createBuilder`
+>>>>>>> 8e5907c0b3d71ee814eec87be258cfe60588ccee
 
 环境构建完成后，其 [构建清单](/config/build-options#build-manifest) 即可通过 `environment.manifest` 访问。这使得插件可以在 `buildApp` 钩子中直接读取某个已构建环境的清单，而无需写入再读取文件系统。例如，一种常见模式是使用清单将 server 环境中产生的资源移动到 client bundle 中。
 

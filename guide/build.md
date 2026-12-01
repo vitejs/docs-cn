@@ -50,7 +50,13 @@
 
 :::
 
+<<<<<<< HEAD
 在使用 IIFE 或 UMD 等格式的浏览器构建中，Vite 可以将 `document.baseURI` 用作解析相对资源 URL 时的回退基础路径。因此，HTML 中的 `<base href>` 可能会影响这些 URL 最终解析到的位置。请确保文档的 base 始终处于你的应用控制之下。
+=======
+In browser builds using formats such as IIFE or UMD, Vite can use `document.baseURI` as a fallback base when resolving relative asset URLs. An HTML `<base href>` can therefore affect where those URLs resolve. Make sure to keep the document base under your application's control.
+
+## Customizing the Build
+>>>>>>> 8e5907c0b3d71ee814eec87be258cfe60588ccee
 
 ## 自定义构建 {#customizing-the-build}
 

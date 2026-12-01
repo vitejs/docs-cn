@@ -1,6 +1,14 @@
 # 命令行接口 {#command-line-interface}
 
+<<<<<<< HEAD
 ## 进程锁 {#process-locks}
+=======
+## Process locks
+
+The `vite`, `vite build`, and `vite preview` commands create lock files in the `lock` subdirectory of [`cacheDir`](/config/shared-options#cachedir). If a lock belongs to another running process with the same command, project root, config file, and mode, Vite exits. To run another instance, pass `--bypass-lock`.
+
+## Dev server
+>>>>>>> 8e5907c0b3d71ee814eec87be258cfe60588ccee
 
 `vite`、`vite build` 和 `vite preview` 命令会在 [`cacheDir`](/config/shared-options#cachedir) 的 `lock` 子目录中创建锁文件。如果该锁属于另一个正在运行且命令、项目根目录、配置文件和模式均相同的进程，Vite 会直接退出。若要运行另一个实例，请传入 `--bypass-lock`。
 
@@ -18,6 +26,7 @@ vite [root]
 
 #### 选项 {#options}
 
+<<<<<<< HEAD
 | 选项                      |                                                                                               |
 | ------------------------- | --------------------------------------------------------------------------------------------- |
 | `--host [host]`           | 指定主机名称 (`string`)                                                                       |
@@ -39,6 +48,29 @@ vite [root]
 | `-m, --mode <mode>`       | 设置环境模式 (`string`)                                                                       |
 | `-h, --help`              | 显示可用的 CLI 选项                                                                           |
 | `-v, --version`           | 显示版本号                                                                                    |
+=======
+| Options                   |                                                                                                                                                                                       |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--host [host]`           | Specify hostname (`string`)                                                                                                                                                           |
+| `--port <port>`           | Specify port (`number`)                                                                                                                                                               |
+| `--open [path]`           | Open browser on startup (`boolean \| string`)                                                                                                                                         |
+| `--cors`                  | Enable CORS (`boolean`)                                                                                                                                                               |
+| `--strictPort`            | Exit if specified port is already in use (`boolean`)                                                                                                                                  |
+| `--force`                 | Force the optimizer to ignore the cache and re-bundle (`boolean`)                                                                                                                     |
+| `--experimentalBundle`    | Use experimental full bundle mode (this is highly experimental) (`boolean`)                                                                                                           |
+| `--bypass-lock`           | Allow running alongside another Vite process for this project (`boolean`)                                                                                                             |
+| `-c, --config <file>`     | Use specified config file (`string`)                                                                                                                                                  |
+| `--base <path>`           | Public base path (default: `/`) (`string`)                                                                                                                                            |
+| `-l, --logLevel <level>`  | info \| warn \| error \| silent (`string`)                                                                                                                                            |
+| `--clearScreen`           | Allow/disable clear screen when logging (`boolean`)                                                                                                                                   |
+| `--configLoader <loader>` | Use `bundle` to bundle the config with Rolldown, or `native` to load using the native runtime (default: `bundle`)                                                                     |
+| `--profile [name]`        | Start built-in Node.js inspector and write the profile to `<name>.cpuprofile` (check [Performance bottlenecks](/guide/troubleshooting#performance-bottlenecks)) (`boolean \| string`) |
+| `-d, --debug [feat]`      | Show debug logs (`string \| boolean`)                                                                                                                                                 |
+| `-f, --filter <filter>`   | Filter debug logs (`string`)                                                                                                                                                          |
+| `-m, --mode <mode>`       | Set env mode (`string`)                                                                                                                                                               |
+| `-h, --help`              | Display available CLI options                                                                                                                                                         |
+| `-v, --version`           | Display version number                                                                                                                                                                |
+>>>>>>> 8e5907c0b3d71ee814eec87be258cfe60588ccee
 
 ## 构建 {#build}
 
@@ -54,6 +86,7 @@ vite build [root]
 
 #### 选项 {#options-1}
 
+<<<<<<< HEAD
 | 选项                           |                                                                                                                                                                                 |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `--target <target>`            | 编译目标（默认为：`"baseline-widely-available"`）(`string`)                                                                                                                    |
@@ -79,6 +112,33 @@ vite build [root]
 | `-m, --mode <mode>`            | 设置环境模式 (`string`)                                                                                                                                                         |
 | `-h, --help`                   | 显示可用的 CLI 选项                                                                                                                                                             |
 | `--app`                        | 构建所有环境，这与 `builder: {}` 是一样的（`boolean`，实验性）                                                                                                                  |
+=======
+| Options                        |                                                                                                                                                                                       |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--target <target>`            | Transpile target (default: `"baseline-widely-available"`) (`string`)                                                                                                                  |
+| `--outDir <dir>`               | Output directory (default: `dist`) (`string`)                                                                                                                                         |
+| `--assetsDir <dir>`            | Directory under outDir to place assets in (default: `"assets"`) (`string`)                                                                                                            |
+| `--assetsInlineLimit <number>` | Static asset base64 inline threshold in bytes (default: `4096`) (`number`)                                                                                                            |
+| `--ssr [entry]`                | Build specified entry for server-side rendering (`string`)                                                                                                                            |
+| `--sourcemap [output]`         | Output source maps for build (default: `false`) (`boolean \| "inline" \| "hidden"`)                                                                                                   |
+| `--minify [minifier]`          | Enable/disable minification, or specify minifier to use (default: `"oxc"`) (`boolean \| "oxc" \| "terser" \| "esbuild"`)                                                              |
+| `--manifest [name]`            | Emit build manifest json (`boolean \| string`)                                                                                                                                        |
+| `--ssrManifest [name]`         | Emit ssr manifest json (`boolean \| string`)                                                                                                                                          |
+| `--emptyOutDir`                | Force empty outDir when it's outside of root (`boolean`)                                                                                                                              |
+| `-w, --watch`                  | Rebuilds when modules have changed on disk (`boolean`)                                                                                                                                |
+| `--bypass-lock`                | Allow running alongside another Vite process for this project (`boolean`)                                                                                                             |
+| `-c, --config <file>`          | Use specified config file (`string`)                                                                                                                                                  |
+| `--base <path>`                | Public base path (default: `/`) (`string`)                                                                                                                                            |
+| `-l, --logLevel <level>`       | info \| warn \| error \| silent (`string`)                                                                                                                                            |
+| `--clearScreen`                | Allow/disable clear screen when logging (`boolean`)                                                                                                                                   |
+| `--configLoader <loader>`      | Use `bundle` to bundle the config with Rolldown, or `native` to load using the native runtime (default: `bundle`)                                                                     |
+| `--profile [name]`             | Start built-in Node.js inspector and write the profile to `<name>.cpuprofile` (check [Performance bottlenecks](/guide/troubleshooting#performance-bottlenecks)) (`boolean \| string`) |
+| `-d, --debug [feat]`           | Show debug logs (`string \| boolean`)                                                                                                                                                 |
+| `-f, --filter <filter>`        | Filter debug logs (`string`)                                                                                                                                                          |
+| `-m, --mode <mode>`            | Set env mode (`string`)                                                                                                                                                               |
+| `-h, --help`                   | Display available CLI options                                                                                                                                                         |
+| `--app`                        | Build all environments, same as `builder: {}` (`boolean`, experimental)                                                                                                               |
+>>>>>>> 8e5907c0b3d71ee814eec87be258cfe60588ccee
 
 ## 其他 {#others}
 
@@ -96,6 +156,7 @@ vite optimize [root]
 
 #### 选项 {#options-2}
 
+<<<<<<< HEAD
 | 选项                      |                                                                                                                                            |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | `--force`                 | 强制优化器忽略缓存并重新构建 (`boolean`)                                                                                                   |
@@ -108,6 +169,20 @@ vite optimize [root]
 | `-f, --filter <filter>`   | 过滤调试日志 (`string`)                                                                                                                    |
 | `-m, --mode <mode>`       | 设置环境模式 (`string`)                                                                                                                    |
 | `-h, --help`              | 显示可用的 CLI 选项                                                                                                                        |
+=======
+| Options                   |                                                                                                                   |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `--force`                 | Force the optimizer to ignore the cache and re-bundle (`boolean`)                                                 |
+| `-c, --config <file>`     | Use specified config file (`string`)                                                                              |
+| `--base <path>`           | Public base path (default: `/`) (`string`)                                                                        |
+| `-l, --logLevel <level>`  | info \| warn \| error \| silent (`string`)                                                                        |
+| `--clearScreen`           | Allow/disable clear screen when logging (`boolean`)                                                               |
+| `--configLoader <loader>` | Use `bundle` to bundle the config with Rolldown, or `native` to load using the native runtime (default: `bundle`) |
+| `-d, --debug [feat]`      | Show debug logs (`string \| boolean`)                                                                             |
+| `-f, --filter <filter>`   | Filter debug logs (`string`)                                                                                      |
+| `-m, --mode <mode>`       | Set env mode (`string`)                                                                                           |
+| `-h, --help`              | Display available CLI options                                                                                     |
+>>>>>>> 8e5907c0b3d71ee814eec87be258cfe60588ccee
 
 ### `vite preview` {#vite-preview}
 
@@ -123,6 +198,7 @@ vite preview [root]
 
 #### 选项 {#options-3}
 
+<<<<<<< HEAD
 | 选项                      |                                                                                                                                            |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
 | `--host [host]`           | 指定主机名称 (`string`)                                                                                                                    |
@@ -140,3 +216,22 @@ vite preview [root]
 | `-f, --filter <filter>`   | 过滤调试日志 (`string`)                                                                                                                    |
 | `-m, --mode <mode>`       | 设置环境模式 (`string`)                                                                                                                    |
 | `-h, --help`              | 显示可用的 CLI 选项                                                                                                                        |
+=======
+| Options                   |                                                                                                                   |
+| ------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `--host [host]`           | Specify hostname (`string`)                                                                                       |
+| `--port <port>`           | Specify port (`number`)                                                                                           |
+| `--strictPort`            | Exit if specified port is already in use (`boolean`)                                                              |
+| `--open [path]`           | Open browser on startup (`boolean \| string`)                                                                     |
+| `--outDir <dir>`          | Output directory (default: `dist`) (`string`)                                                                     |
+| `--bypass-lock`           | Allow running alongside another Vite process for this project (`boolean`)                                         |
+| `-c, --config <file>`     | Use specified config file (`string`)                                                                              |
+| `--base <path>`           | Public base path (default: `/`) (`string`)                                                                        |
+| `-l, --logLevel <level>`  | info \| warn \| error \| silent (`string`)                                                                        |
+| `--clearScreen`           | Allow/disable clear screen when logging (`boolean`)                                                               |
+| `--configLoader <loader>` | Use `bundle` to bundle the config with Rolldown, or `native` to load using the native runtime (default: `bundle`) |
+| `-d, --debug [feat]`      | Show debug logs (`string \| boolean`)                                                                             |
+| `-f, --filter <filter>`   | Filter debug logs (`string`)                                                                                      |
+| `-m, --mode <mode>`       | Set env mode (`string`)                                                                                           |
+| `-h, --help`              | Display available CLI options                                                                                     |
+>>>>>>> 8e5907c0b3d71ee814eec87be258cfe60588ccee

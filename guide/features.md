@@ -318,9 +318,15 @@ document.getElementById('foo').className = applyColor
 话虽如此，但 Vite 也同时提供了对 `.scss`，`.sass`，`.less`，`.styl` 和 `.stylus` 文件的内置支持。没有必要为它们安装特定的 Vite 插件，但必须安装相应的预处理器依赖：
 
 ```bash
+<<<<<<< HEAD
 # .scss 和 .sass
 npm add -D sass-embedded # 推荐使用，性能更好
 npm add -D sass # 若平台不受支持
+=======
+# .scss and .sass
+npm add -D sass-embedded # recommended for performance
+npm add -D sass # if the platform is not supported
+>>>>>>> 8e5907c0b3d71ee814eec87be258cfe60588ccee
 
 # .less
 npm add -D less
@@ -679,7 +685,13 @@ console.log(add(1, 2)) // 3
 
 此行为遵循 [WebAssembly/ES 模块集成提案](https://github.com/WebAssembly/esm-integration)。由于 WebAssembly 模块是异步实例化的，直接导入的 `.wasm` 文件会作为异步模块运行，并要求支持顶层 `await`。
 
+<<<<<<< HEAD
 模块会在启用 [JS String Builtins](https://github.com/WebAssembly/js-string-builtins) 和 [Imported String Constants](https://github.com/WebAssembly/js-string-builtins) 提案的情况下编译，与 WebAssembly/ES 模块集成加载器的行为一致。
+=======
+Modules are compiled with the [JS String Builtins](https://github.com/WebAssembly/js-string-builtins) and [Imported String Constants](https://github.com/WebAssembly/js-string-builtins) proposals enabled, matching the WebAssembly/ES Module Integration loader.
+
+::: tip TypeScript support
+>>>>>>> 8e5907c0b3d71ee814eec87be258cfe60588ccee
 
 ::: tip TypeScript 支持
 
@@ -691,7 +703,47 @@ export function add(a: number, b: number): number
 
 :::
 
+<<<<<<< HEAD
 ::: details 源阶段导入支持
+=======
+::: details Source Phase Imports Support
+
+#### Source Phase Imports
+
+The ESM Integration proposal also defines [source phase imports](https://github.com/tc39/proposal-source-phase-imports) for `.wasm` files, giving you the compiled [`WebAssembly.Module`](https://developer.mozilla.org/en-US/docs/WebAssembly/JavaScript_interface/Module) without instantiating it, leaving instantiation entirely to you. This is the standard way to take control over instantiation and will be the recommended alternative to [`?init`](#manual-initialization) once [TypeScript 7.1](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/#source-phase-imports) is released as stable:
+
+```js
+import source mod from './example.wasm'
+
+// `mod` is a `WebAssembly.Module`; instantiate it whenever (and however) you like
+const instance = await WebAssembly.instantiate(mod)
+instance.exports.test()
+```
+
+Because you own the `WebAssembly.Instance`, you can satisfy the module's own imports and instantiate it as many times as needed:
+
+```js
+import source mod from './example.wasm'
+
+const instance = await WebAssembly.instantiate(mod, {
+  './imports.js': {
+    someFunc: () => {
+      /* ... */
+    },
+  },
+})
+```
+
+The dynamic form resolves to the `WebAssembly.Module` as well:
+
+```js
+const mod = await import.source('./example.wasm')
+```
+
+:::
+
+### Manual Initialization
+>>>>>>> 8e5907c0b3d71ee814eec87be258cfe60588ccee
 
 #### 源阶段导入 {#source-phase-imports}
 
@@ -762,7 +814,11 @@ init({
 
 ::: warning SSR 构建仅支持与 Node.js 兼容的运行时
 
+<<<<<<< HEAD
 由于缺少通用的文件加载方式，直接导入 `.wasm`、源阶段导入以及使用 `.wasm?init` 的内部实现都依赖 `node:fs` 模块。这意味着在 SSR 构建中，这些功能仅适用于与 Node.js 兼容的运行时。
+=======
+Due to the lack of a universal way to load a file, the internal implementation for direct `.wasm` imports, source phase imports, and `.wasm?init` relies on the `node:fs` module. This means that these features will only work in Node.js compatible runtimes for SSR builds.
+>>>>>>> 8e5907c0b3d71ee814eec87be258cfe60588ccee
 
 :::
 
