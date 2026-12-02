@@ -37,40 +37,7 @@ Vite 服务器有一个共享的插件管道，但在处理模块时，它总是
   }
 ```
 
-<<<<<<< HEAD
 ## 注册安全模块 {#registering-safe-modules}
-=======
-## Registering Safe Modules
-
-During dev, plugins can call `this.environment.addSafeModule(id)` to allow a resolved module ID to be loaded outside [`server.fs.allow`](/config/server-options#server-fs-allow).
-
-For filesystem modules, pass a normalized absolute path, optionally with a query. Use Vite's `normalizePath` utility to normalize filesystem paths. The method registers both the full ID and the path with its query and hash removed. Other query variants must be registered separately.
-
-When a plugin adds a reference that Vite cannot discover through import analysis, register the referenced ID in the same `transform` hook. This allows the referenced module to pass the access check when it is requested later.
-
-```ts
-import type { Plugin } from 'vite'
-
-// runtimeId is a normalized absolute path, optionally with a query.
-// runtimeUrl is the URL to insert into the transformed code.
-function runtimePlugin(runtimeId: string, runtimeUrl: string): Plugin {
-  return {
-    name: 'plugin-runtime',
-    transform: {
-      filter: { code: '__RUNTIME_URL__' },
-      handler(code) {
-        if (this.environment.mode === 'dev') {
-          this.environment.addSafeModule(runtimeId)
-        }
-        return code.replaceAll('__RUNTIME_URL__', JSON.stringify(runtimeUrl))
-      },
-    },
-  }
-}
-```
-
-## Registering New Environments Using Hooks
->>>>>>> 8e5907c0b3d71ee814eec87be258cfe60588ccee
 
 开发时，插件可以调用 `this.environment.addSafeModule(id)`，允许一个已解析的模块 ID 在 [`server.fs.allow`](/config/server-options#server-fs-allow) 之外加载。
 

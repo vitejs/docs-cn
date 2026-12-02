@@ -162,7 +162,6 @@
       */
      isDynamicEntry?: boolean
      /**
-<<<<<<< HEAD
       * 该代码块是否属于某个 web worker bundle
       */
      isWorker?: boolean
@@ -172,17 +171,6 @@
      isWorkerEntry?: boolean
      /**
       * 该代码块静态导入的代码块列表
-=======
-      * Whether this chunk belongs to a web worker bundle.
-      */
-     isWorker?: boolean
-     /**
-      * Whether this chunk is the entry point of a web worker bundle.
-      */
-     isWorkerEntry?: boolean
-     /**
-      * The list of statically imported chunks by this chunk
->>>>>>> 8e5907c0b3d71ee814eec87be258cfe60588ccee
       *
       * 这些值是 manifest 中的键。此字段仅在 JS 代码块中存在。
       */
@@ -196,7 +184,6 @@
    }
    ```
 
-<<<<<<< HEAD
    清单中的每个条目代表以下之一：
    - **Entry chunks**：由 [`build.rolldownOptions.input`](https://rolldown.rs/reference/InputOptions.input#input) 中指定的文件生成。这些代码块的 `isEntry` 属性设置为 `true`，其键值是相对于项目根目录的 src 路径。
    - **Dynamic entry chunks**：由动态导入生成。这些代码块的 `isDynamicEntry` 属性设置为 `true`，其键值是相对于项目根目录的 src 路径。
@@ -204,15 +191,6 @@
    - **Worker chunks**：由导入的 web worker 生成。这些代码块的 `isWorker` 属性设置为 `true`。worker 入口代码块的 `isWorkerEntry` 属性也会设置为 `true`。其键值是生成的文件名加上前缀 `_worker_`。
    - **Asset chunks**：由导入的资源（例如图片、字体）生成。其键值是相对于项目根目录的 src 路径。
    - **CSS 文件**：当 [`build.cssCodeSplit`](/config/build-options.md#build-csscodesplit) 为 `false` 时，将生成一个带有 `style.css` 键的 CSS 文件。当 `build.cssCodeSplit` 不为 `false` 时，键的生成方式与 JS 代码块类似（即，入口代码块不带 `_` 前缀，非入口代码块带 `_` 前缀）。
-=======
-   Each entry in the manifest represents one of the following:
-   - **Entry chunks**: Generated from files specified in [`build.rolldownOptions.input`](https://rolldown.rs/reference/InputOptions.input#input). These chunks have `isEntry: true` and their key is the relative src path from project root.
-   - **Dynamic entry chunks**: Generated from dynamic imports. These chunks have `isDynamicEntry: true` and their key is the relative src path from project root.
-   - **Non-entry chunks**: Their key is the base name of the generated file prefixed with `_`.
-   - **Worker chunks**: Generated from imported web workers. These chunks have `isWorker: true`. Worker entries also have `isWorkerEntry: true`. Their keys use the generated file name prefixed with `_worker_`.
-   - **Asset chunks**: Generated from imported assets like images, fonts. Their key is the relative src path from project root.
-   - **CSS files**: When [`build.cssCodeSplit`](/config/build-options.md#build-csscodesplit) is `false`, a single CSS file is generated with the key `style.css`. When `build.cssCodeSplit` is not `false`, the key is generated similar to JS chunks (i.e. entry chunks will not have `_` prefix and non-entry chunks will have `_` prefix).
->>>>>>> 8e5907c0b3d71ee814eec87be258cfe60588ccee
 
    JS 代码块（除了资源或 CSS 之外的代码块）会包含其静态和动态导入的信息（两者都是映射到清单中相应代码块的键）。代码块还会列出其对应的 CSS 和资源文件（如果有的话）。
 

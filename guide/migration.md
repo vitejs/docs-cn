@@ -212,13 +212,7 @@ export default defineConfig({
 
 如果你之前使用 `esbuild.minify*` 选项来控制压缩行为，现在可以改用 `build.rolldownOptions.output.minify`。如果你之前使用 `esbuild.drop` 选项，现在可以改用 [`build.rolldownOptions.output.minify.compress.drop*` 选项](https://oxc.rs/docs/guide/usage/minifier/dead-code-elimination)。
 
-<<<<<<< HEAD
-Oxc 不支持属性混淆及其相关选项（[`mangleProps`、`reserveProps`、`mangleQuoted`、`mangleCache`](https://esbuild.github.io/api/#mangle-props)）。如果你需要这些选项，请查看 [oxc-project/oxc#15375](https://github.com/oxc-project/oxc/issues/15375)。
-
 esbuild 和 Oxc 压缩器对源代码做出了略微不同的假设。如果你怀疑压缩器导致了代码损坏，可以在此处比较这些假设：
-=======
-esbuild and Oxc Minifier make slightly different assumptions about source code. In case you suspect the minifier is causing breakage in your code, you can compare these assumptions here:
->>>>>>> 8e5907c0b3d71ee814eec87be258cfe60588ccee
 
 - [esbuild 压缩假设](https://esbuild.github.io/api/#minify-considerations)
 - [Oxc 压缩器假设](https://github.com/oxc-project/oxc/blob/main/crates/oxc_minifier/docs/ASSUMPTIONS.md)
@@ -371,22 +365,12 @@ const plugin = {
 - Rolldown 尚未支持以下功能，因此 Vite 也不再支持这些功能：
   - `build.rollupOptions.output.format: 'system'` ([rolldown#2387](https://github.com/rolldown/rolldown/issues/2387))
   - `build.rollupOptions.output.format: 'amd'` ([rolldown#2528](https://github.com/rolldown/rolldown/issues/2528))
-<<<<<<< HEAD
   - `shouldTransformCachedModule` 钩子 ([rolldown#4389](https://github.com/rolldown/rolldown/issues/4389))
   - `resolveImportMeta` 钩子 ([rolldown#1010](https://github.com/rolldown/rolldown/issues/1010))
   - `renderDynamicImport` 钩子 ([rolldown#4532](https://github.com/rolldown/rolldown/issues/4532))
-  - `resolveFileUrl` 钩子
 - `parseAst` / `parseAstAsync` 函数现在已被弃用，推荐使用功能更多的 `parseSync` / `parse` 函数。
 - 注释会在 `renderChunk` 钩子之前被移除，而不是之后。
 - [此处](https://rolldown.rs/reference/OutputOptions.comments) 列出之外的注释都会被移除，而 Rollup 只会在相邻代码被移除时才删除注释。
-=======
-  - `shouldTransformCachedModule` hook ([rolldown#4389](https://github.com/rolldown/rolldown/issues/4389))
-  - `resolveImportMeta` hook ([rolldown#1010](https://github.com/rolldown/rolldown/issues/1010))
-  - `renderDynamicImport` hook ([rolldown#4532](https://github.com/rolldown/rolldown/issues/4532))
-- `parseAst` / `parseAstAsync` functions are now deprecated in favor of `parseSync` / `parse` functions which have more features.
-- comments are removed before the `renderChunk` hook instead of after the `renderChunk` hook
-- comments other than the ones listed [here](https://rolldown.rs/reference/OutputOptions.comments) are moved, while Rollup only removes comments if the adjacent code is removed
->>>>>>> 8e5907c0b3d71ee814eec87be258cfe60588ccee
 
 ## 从 v6 迁移 {#migration-from-v6}
 

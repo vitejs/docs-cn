@@ -86,30 +86,17 @@ class DevEnvironment {
   async warmupRequest(url: string): Promise<void>
 
   /**
-<<<<<<< HEAD
    * 注册一个已解析的模块 ID，使其可在此环境中安全加载，
    * 即使位于 server.fs.allow 之外。server.fs.deny 仍然生效。
    * 在插件的 transform 钩子添加对该模块的引用时调用此方法。
-=======
-   * Register a resolved module ID as safe to load in this environment, even
-   * outside server.fs.allow. server.fs.deny still applies.
-   * Call from the plugin's transform hook when it adds a reference to the module.
->>>>>>> 8e5907c0b3d71ee814eec87be258cfe60588ccee
    */
   addSafeModule(id: string): void
 
   /**
-<<<<<<< HEAD
    * 由模块运行器调用，以获取指定模块的信息。
    * 内部会调用 `transformRequest`，并将结果封装为
    * 模块运行器能够理解的格式。
    * 此方法不应被手动调用。
-=======
-   * Called by the module runner to retrieve information about the specified
-   * module. Internally calls `transformRequest` and wraps the result in the
-   * format that the module runner understands.
-   * This method is not meant to be called manually.
->>>>>>> 8e5907c0b3d71ee814eec87be258cfe60588ccee
    */
   async fetchModule(
     id: string,

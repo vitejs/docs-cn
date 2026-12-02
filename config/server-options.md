@@ -311,11 +311,7 @@ export default defineConfig({
 
 文件系统监视器选项传递给 [chokidar](https://github.com/paulmillr/chokidar/tree/3.6.0#api)。
 
-<<<<<<< HEAD
 启用 bundled-dev 模式时，也接受 [Rolldown 监视选项](https://rolldown.rs/reference/InputOptions.watch)（例如 `watcher.usePolling`、`watcher.pollInterval`、`watcher.useDebounce`、`watcher.debounceDuration`、`include` 和 `exclude`）。仅限 chokidar 的选项仍由 chokidar 监视器使用，它会继续监视模块图之外的文件，例如配置文件依赖项和环境文件。
-=======
-When bundled-dev mode is enabled, [Rolldown watch options](https://rolldown.rs/reference/InputOptions.watch) (for example, `watcher.usePolling`, `watcher.pollInterval`, `watcher.useDebounce`, `watcher.debounceDuration`, `include`, `exclude`) are also accepted. The chokidar-only options are still used by the chokidar watcher, which keeps watching files outside the module graph, such as config file dependencies and env files.
->>>>>>> 8e5907c0b3d71ee814eec87be258cfe60588ccee
 
 Vite 服务器的文件监听器默认会监听 `root` 目录，同时会跳过 `.git/`、`node_modules/`、`test-results/`，以及 Vite 的 `cacheDir` 和 `build.outDir` 这些目录。当监听到文件更新时，Vite 会应用 HMR 并且只在需要时更新页面。
 
@@ -382,31 +378,16 @@ createServer()
 
 ## server.fs.strict {#server-fs-strict}
 
-<<<<<<< HEAD
 - **类型：** `boolean | 'extended'`
 - **默认值：** `true`（自 Vite 2.7 起默认启用）
-=======
-- **Type:** `boolean | 'extended'`
-- **Default:** `true` (enabled by default since Vite 2.7)
->>>>>>> 8e5907c0b3d71ee814eec87be258cfe60588ccee
 
 限制为工作区 root 路径以外的文件的访问。
 
-<<<<<<< HEAD
 设置为 `'extended'` 时，还会对插件所 `load` 的模块应用访问检查，以 `\0` 开头的模块 ID 除外。
-=======
-Set to `'extended'` to also apply the access checks to modules `load`ed by plugins except with the IDs starting with `\0`.
-
-## server.fs.allow
->>>>>>> 8e5907c0b3d71ee814eec87be258cfe60588ccee
 
 ## server.fs.allow {#server-fs-allow}
 
-<<<<<<< HEAD
 - **类型：** `string[]`
-=======
-Restrict files that could be served via `/@fs/`. When `server.fs.strict` is set to `true` or `'extended'`, accessing files outside this directory list that aren't imported from an allowed file will result in a 403.
->>>>>>> 8e5907c0b3d71ee814eec87be258cfe60588ccee
 
 限制哪些文件可以通过 `/@fs/` 路径提供服务。当 `server.fs.strict` 设置为 `true` 或 `'extended'` 时，访问此目录列表外的文件（由允许的文件导入的除外）将会返回 403 结果。
 
@@ -460,8 +441,6 @@ export default defineConfig({
 用于限制 Vite 开发服务器提供敏感文件的黑名单。这会比 [`server.fs.allow`](#server-fs-allow) 选项的优先级更高。同时还支持 [picomatch 模式](https://github.com/micromatch/picomatch#globbing-features)。
 
 设置此选项会完全替换默认列表。如需保留默认模式，请将其一并包含在自定义列表中。
-
-Setting this option replaces the default list entirely. Include any default patterns you want to keep in your custom list.
 
 ::: tip NOTE
 

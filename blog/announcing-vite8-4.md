@@ -10,7 +10,7 @@ head:
       content: website
   - - meta
     - property: og:title
-      content: Announcing Vite 8.4
+      content: Vite 8.4 发布公告
   - - meta
     - property: og:image
       content: https://vite.dev/og-image-announcing-vite8-4.webp
@@ -26,73 +26,73 @@ head:
       content: summary_large_image
 ---
 
-# Vite 8.4 is out!
+# Vite 8.4 发布了！{#vite-8-4-is-out}
 
-_November 26, 2026_
+_2026年11月26日_
 
-![Vite 8.4 Announcement Cover Image](/og-image-announcing-vite8-4.webp)
+![Vite 8.4 发布公告封面图](/og-image-announcing-vite8-4.webp)
 
-Quick links:
+快速链接：
 
-- [Docs](/)
-- Translations: [简体中文](https://cn.vite.dev/), [日本語](https://ja.vite.dev/), [Español](https://es.vite.dev/), [한국어](https://ko.vite.dev/), [Deutsch](https://de.vite.dev/)
-- [GitHub Changelog](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md)
+- [英文文档](https://vite.dev/)
+- 翻译版本：[简体中文](/)、[日本語](https://ja.vite.dev/)、[Español](https://es.vite.dev/)、[한국어](https://ko.vite.dev/)、[Deutsch](https://de.vite.dev/)
+- [GitHub 更新日志](https://github.com/vitejs/vite/blob/main/packages/vite/CHANGELOG.md)
 
-Play online with Vite 8.4 using [vite.new](https://vite.new) or scaffold a Vite app locally with your preferred framework running `pnpm create vite`. Check out the [Getting Started Guide](/guide/) for more information.
+可通过 [vite.new](https://vite.new) 在线体验 Vite 8.4，或运行 `pnpm create vite`，使用你喜欢的框架在本地搭建 Vite 应用。更多信息请参阅 [入门指南](/guide/)。
 
-We invite you to help us improve Vite (joining the more than [1.3K contributors to Vite Core](https://github.com/vitejs/vite/graphs/contributors)), our dependencies, or plugins and projects in the ecosystem. Learn more at our [Contributing Guide](https://github.com/vitejs/vite/blob/main/CONTRIBUTING.md). A good way to get started is by [triaging issues](https://github.com/vitejs/vite/issues), [reviewing PRs](https://github.com/vitejs/vite/pulls), sending tests PRs based on open issues, and supporting others in [Discussions](https://github.com/vitejs/vite/discussions) or Vite Land's [help forum](https://discord.com/channels/804011606160703521/1019670660856942652). If you have questions, join our [Discord community](https://chat.vite.dev) and talk to us in the [#contributing channel](https://discord.com/channels/804011606160703521/804439875226173480).
+我们诚邀你帮助我们改进 Vite（加入超过 [1.3K 位 Vite Core 贡献者](https://github.com/vitejs/vite/graphs/contributors)）、我们的依赖项、插件以及生态系统中的项目。更多信息请参阅 [贡献指南](https://github.com/vitejs/vite/blob/main/CONTRIBUTING.md)。你可以从 [整理 issue](https://github.com/vitejs/vite/issues)、[审阅 PR](https://github.com/vitejs/vite/pulls)、针对未解决的 issue 提交测试 PR，以及在 [Discussions](https://github.com/vitejs/vite/discussions) 或 Vite Land 的 [帮助论坛](https://discord.com/channels/804011606160703521/1019670660856942652) 中帮助他人开始参与。如有疑问，欢迎加入我们的 [Discord 社区](https://chat.vite.dev)，并在 [#contributing 频道](https://discord.com/channels/804011606160703521/804439875226173480) 与我们交流。
 
-Stay updated and connect with others building on top of Vite by following us on [Bluesky](https://bsky.app/profile/vite.dev) or [X](https://twitter.com/vite_js).
+欢迎在 [Bluesky](https://bsky.app/profile/vite.dev) 或 [X](https://twitter.com/vite_js) 上关注我们，及时了解最新动态，并与其他基于 Vite 构建项目的开发者保持联系。
 
-## Features
+## 功能 {#features}
 
-### Allow-list Based File Serve Check
+### 基于白名单的文件服务检查 {#allow-list-based-file-serve-check}
 
-The [`server.fs`](/config/server-options#server-fs-strict) file serve check is a security feature to disallow files to be served in case the dev server is reachable from a threat actor. It was first introduced in Vite 2.7 and had been improved over the years. The check was a block-list based approach where you and Vite needed to list the sensitive files. This made sense initially as one of Vite's feature is to have implicit entrypoints.
+[`server.fs`](/config/server-options#server-fs-strict) 文件服务检查是一项安全特性，用于在开发服务器可被攻击者访问时，禁止提供某些文件。它在 Vite 2.7 中首次引入，并在此后多年间不断改进。这项检查过去采用基于黑名单的方案，需要由你和 Vite 列出敏感文件。这在最初是合理的，因为 Vite 的特性之一就是拥有隐式入口。
 
-Due to the nature of the block-list approach, we have to fix the bypasses exploiting the quirks of the file system, HTTP parsing. While we had been patching the block-list approach for less breakage in the ecosystem, given that the number of attacks are increasing, Vite 8.4 introduces a stricter allow-list based check. `server.fs.strict: 'extended'` was added to also apply the checks to modules loaded by plugins, and Vite now registers the referenced modules in the allow list not only via `import` but also via other ways such as `url()` in CSS.
+由于黑名单方案本身的性质，我们不得不修复那些利用文件系统和 HTTP 解析的特殊行为进行的绕过。虽然我们一直在为黑名单方案打补丁，以减少对生态造成的破坏，但考虑到攻击数量正在增加，Vite 8.4 引入了更严格的基于白名单的检查。新增的 `server.fs.strict: 'extended'` 还会对插件加载的模块应用检查，并且 Vite 现在不仅通过 `import`，还会通过 CSS 中的 `url()` 等其他方式将被引用的模块注册到白名单中。
 
-Combining `server.fs.strict: 'extended'` with `server.fs.allow: []`, you can now opt in to the allow-list based approach. This will only allow the files referenced from the entrypoint, including the transitive references. We intend to switch to this approach by default in the next major.
+将 `server.fs.strict: 'extended'` 与 `server.fs.allow: []` 结合使用，即可选择启用基于白名单的方案。这样将只允许访问从入口引用的文件，包括传递引用的文件。我们计划在下一个主要版本中默认切换到此方案。
 
-If a plugin generates a module that references an asset not by `import`, it can call [`this.environment.addSafeModule`](/guide/api-environment-plugins#registering-safe-modules) so that users don't need to add the referenced module in `server.fs.allow`.
+如果插件生成的模块通过 `import` 之外的方式引用资源，可以调用 [`this.environment.addSafeModule`](/guide/api-environment-plugins#registering-safe-modules)，这样用户就无需将被引用的模块添加到 `server.fs.allow` 中。
 
-### Refetching Dynamic Imports
+### 重新获取动态导入 {#refetching-dynamic-imports}
 
-[The HTML specification has been updated](https://github.com/whatwg/html/pull/10327) this July to let browsers retry failed module fetches for dynamic imports. The new behavior is implemented by Chrome 156+, Firefox 155+, Safari Technology Preview 252. Vite 8.4 improves the preload helper for the dynamic imports so that the CSS for the dynamic chunk is re-fetched when the dynamic import is re-executed.
+今年 7 月，[HTML 规范进行了更新](https://github.com/whatwg/html/pull/10327)，允许浏览器重试动态导入中失败的模块获取。Chrome 156+、Firefox 155+ 和 Safari Technology Preview 252 已实现这一新行为。Vite 8.4 改进了动态导入的预加载辅助函数，当动态导入重新执行时，会重新获取该动态代码块对应的 CSS。
 
 ```js
 export const onClick = async () => {
-  // Before: this import threw an error
-  //         if the fetch failed even for the second click
+  // 之前：只要获取失败，这个导入就会抛出错误，
+  //       第二次点击时也不例外
   //
-  // After: the import succeeds if the fetch on the second
-  //        click succeeds even after the first fetch failed
-  //        (if the browser supports)
+  // 之后：即使第一次获取失败，只要第二次点击时
+  //       获取成功，导入就会成功
+  //       （需要浏览器支持）
   const SuccessComponent = await import('./Success.ts')
   render(SuccessComponent)
 }
 ```
 
-### Subpath imports in CSS `url()`
+### CSS `url()` 中的子路径导入 {#subpath-imports-in-css-url}
 
-While Vite has been supporting [subpath imports](https://nodejs.org/docs/latest-v26.x/api/packages.html#subpath-imports) for a while, it was not supported for CSS `url()`. This was due to the conflict with the hash URLs.
+虽然 Vite 早就支持 [子路径导入](https://nodejs.org/docs/latest-v26.x/api/packages.html#subpath-imports)，但此前并不支持在 CSS `url()` 中使用。这是因为子路径导入与哈希 URL 存在冲突。
 
-Now Vite tries to resolve as a subpath import and falls back as the raw hash URL if the resolution failed.
+现在，Vite 会先尝试将其解析为子路径导入，解析失败时再回退为原始的哈希 URL。
 
-We now recommend using subpath imports over [`resolve.alias`](/config/shared-options#resolve-alias) or [tsconfig paths](/config/shared-options#resolve-tsconfigpaths), as it is supported by Node.js and TypeScript.
+我们现在推荐使用子路径导入，而不是 [`resolve.alias`](/config/shared-options#resolve-alias) 或 [tsconfig 路径](/config/shared-options#resolve-tsconfigpaths)，因为它同时受到 Node.js 和 TypeScript 的支持。
 
-### Duplicate CLI Process Detection
+### 重复 CLI 进程检测 {#duplicate-cli-process-detection}
 
-Now Vite detects duplicate CLI processes. If you run a dev server for the same project with a similar option while it's running, Vite exits with an error message so it avoids running the same project:
+现在，Vite 可以检测重复的 CLI 进程。如果你在某个开发服务器运行期间，又以相似的选项为同一项目启动另一个开发服务器，Vite 会输出错误信息并退出，从而避免重复运行同一项目：
 
 ```
 Found another Vite dev process for this project at http://localhost:5173/ (PID 12345).
 Pass --bypass-lock to bypass this check.
 ```
 
-### Wasm Source Phase Import
+### Wasm 源阶段导入 {#wasm-source-phase-import}
 
-[Source phase import](https://github.com/tc39/proposal-source-phase-imports) for Wasm is now supported in Vite. You can now import wasm files with source phase imports and get the `WebAssembly.Module` value:
+Vite 现已支持 Wasm 的 [源阶段导入](https://github.com/tc39/proposal-source-phase-imports)。现在可以使用源阶段导入来导入 wasm 文件，并获取 `WebAssembly.Module` 值：
 
 ```ts
 import source mod from './mod.wasm'
@@ -102,18 +102,18 @@ const instance = await WebAssembly.instantiate(mod, {
 })
 ```
 
-This is going to be supported by TypeScript 7.1, which is [currently beta](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/). Once TypeScript 7.1 is stable, we will recommend using it over [the Vite-specific `.wasm?init` feature](/guide/features#manual-initialization).
+TypeScript 7.1 将支持这一特性，目前处于 [beta 阶段](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/)。待 TypeScript 7.1 发布稳定版后，我们会推荐使用它来替代 [Vite 特有的 `.wasm?init` 特性](/guide/features#manual-initialization)。
 
-See [the guide](/guide/features#esm-integration) for more details.
+更多详情请参阅 [指南](/guide/features#esm-integration)。
 
-### Highly Experimental Bundled Dev Mode for SSR
+### 高度实验性的 SSR 打包开发模式 {#highly-experimental-bundled-dev-mode-for-ssr}
 
-Highly experimental support of bundled dev mode for SSR is now available. This is the foundation for the bundled dev mode support for meta-frameworks. We'll be continuing to work on it.
+现在提供了高度实验性的 SSR 打包开发模式支持。这是面向元框架的打包开发模式支持的基础。我们会继续推进这项工作。
 
-## Other Changes
+## 其他变更 {#other-changes}
 
-Check out the [Changelog](https://github.com/vitejs/vite/blob/v8.4.0/packages/vite/CHANGELOG.md) for other features and bug fixes.
+其他功能与问题修复请参阅 [更新日志](https://github.com/vitejs/vite/blob/v8.4.0/packages/vite/CHANGELOG.md)。
 
-## Acknowledgments
+## 致谢 {#acknowledgments}
 
-Vite 8.4 is possible thanks to our community of contributors, maintainers in the ecosystem, and the [Vite Team](/team). Vite is brought to you by [VoidZero](https://voidzero.dev), in partnership with [Bolt](https://bolt.new/) and [Nuxt Labs](https://nuxtlabs.com/). We also want to thank our sponsors on [Vite's GitHub Sponsors](https://github.com/sponsors/vitejs) and [Vite's Open Collective](https://opencollective.com/vite).
+Vite 8.4 的发布离不开社区贡献者、生态系统维护者和 [Vite 团队](/team) 的共同努力。Vite 由 [VoidZero](https://voidzero.dev) 联合 [Bolt](https://bolt.new/) 与 [Nuxt Labs](https://nuxtlabs.com/) 为你带来。我们还要感谢通过 [Vite GitHub Sponsors](https://github.com/sponsors/vitejs) 和 [Vite Open Collective](https://opencollective.com/vite) 支持我们的赞助者。
