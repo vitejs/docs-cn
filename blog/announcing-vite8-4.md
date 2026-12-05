@@ -50,7 +50,7 @@ _2026年11月26日_
 
 [`server.fs`](/config/server-options#server-fs-strict) 文件服务检查是一项安全特性，用于在开发服务器可被攻击者访问时，禁止提供某些文件。它在 Vite 2.7 中首次引入，并在此后多年间不断改进。这项检查过去采用基于黑名单的方案，需要由你和 Vite 列出敏感文件。这在最初是合理的，因为 Vite 的特性之一就是拥有隐式入口。
 
-由于黑名单方案本身的性质，我们不得不修复那些利用文件系统和 HTTP 解析的特殊行为进行的绕过。虽然我们一直在为黑名单方案打补丁，以减少对生态造成的破坏，但考虑到攻击数量正在增加，Vite 8.4 引入了更严格的基于白名单的检查。新增的 `server.fs.strict: 'extended'` 还会对插件加载的模块应用检查，并且 Vite 现在不仅通过 `import`，还会通过 CSS 中的 `url()` 等其他方式将被引用的模块注册到白名单中。
+由于黑名单方案本身的性质，我们不得不修复那些利用文件系统和 HTTP 解析的怪异特性进行的绕过。为了尽量减少对生态系统的破坏，我们此前一直在修补黑名单方案，但考虑到攻击数量正在增加，Vite 8.4 引入了更严格的基于白名单的检查。新增的 `server.fs.strict: 'extended'` 还会对插件加载的模块应用检查，并且 Vite 现在不仅通过 `import`，还会通过 CSS 中的 `url()` 等其他方式将被引用的模块注册到白名单中。
 
 将 `server.fs.strict: 'extended'` 与 `server.fs.allow: []` 结合使用，即可选择启用基于白名单的方案。这样将只允许访问从入口引用的文件，包括传递引用的文件。我们计划在下一个主要版本中默认切换到此方案。
 
@@ -62,8 +62,8 @@ _2026年11月26日_
 
 ```js
 export const onClick = async () => {
-  // 之前：只要获取失败，这个导入就会抛出错误，
-  //       第二次点击时也不例外
+  // 之前：一旦获取失败，即使再次点击，
+  //       这个导入也仍会抛出错误
   //
   // 之后：即使第一次获取失败，只要第二次点击时
   //       获取成功，导入就会成功
@@ -79,7 +79,7 @@ export const onClick = async () => {
 
 现在，Vite 会先尝试将其解析为子路径导入，解析失败时再回退为原始的哈希 URL。
 
-我们现在推荐使用子路径导入，而不是 [`resolve.alias`](/config/shared-options#resolve-alias) 或 [tsconfig 路径](/config/shared-options#resolve-tsconfigpaths)，因为它同时受到 Node.js 和 TypeScript 的支持。
+我们现在推荐使用子路径导入，而不是 [`resolve.alias`](/config/shared-options#resolve-alias) 或 [tsconfig `paths`](/config/shared-options#resolve-tsconfigpaths)，因为它同时受到 Node.js 和 TypeScript 的支持。
 
 ### 重复 CLI 进程检测 {#duplicate-cli-process-detection}
 
@@ -102,7 +102,7 @@ const instance = await WebAssembly.instantiate(mod, {
 })
 ```
 
-TypeScript 7.1 将支持这一特性，目前处于 [beta 阶段](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/)。待 TypeScript 7.1 发布稳定版后，我们会推荐使用它来替代 [Vite 特有的 `.wasm?init` 特性](/guide/features#manual-initialization)。
+TypeScript 7.1（目前处于 [beta 阶段](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/)）将支持这一特性。待 TypeScript 7.1 发布稳定版后，我们会推荐使用它来替代 [Vite 特有的 `.wasm?init` 特性](/guide/features#manual-initialization)。
 
 更多详情请参阅 [指南](/guide/features#esm-integration)。
 
