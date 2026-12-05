@@ -90,12 +90,6 @@ const config = defineConfig({
     lightModeSwitchTitle: '切换到浅色模式',
     darkModeSwitchTitle: '切换到深色模式',
     variant: 'vite',
-    banner: {
-      id: 'viteconf-2026',
-      text: 'ViteConf 2026 - 10 月 15 日线上举办',
-      url: 'https://viteconf.org/',
-    },
-
     editLink: {
       pattern: 'https://github.com/vitejs/docs-cn/edit/main/:path',
       text: '为此页提供修改建议'
