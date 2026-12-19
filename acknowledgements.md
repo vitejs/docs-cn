@@ -1,6 +1,6 @@
 ---
-title: Acknowledgements
-description: Vite is built upon the shoulders of giants. Thank you to all the projects and contributors that make Vite possible.
+title: 致谢
+description: Vite 的成长离不开众多优秀项目和社区的支持。感谢所有为 Vite 做出贡献的项目、开发者和赞助商！
 ---
 
 <script setup>
