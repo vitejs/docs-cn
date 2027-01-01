@@ -214,11 +214,11 @@ const packageJson = JSON.parse(fs.readFileSync(packageJsonPath, 'utf-8'))
 下列改动仅会影响到插件/工具的作者：
 
 - [[#14119] refactor!: merge `PreviewServerForHook` into `PreviewServer` type](https://github.com/vitejs/vite/pull/14119)
-  - The `configurePreviewServer` hook now accepts the `PreviewServer` type instead of `PreviewServerForHook` type.
+  - `configurePreviewServer` 钩子现在接收 `PreviewServer` 类型，而不是 `PreviewServerForHook` 类型。
 - [[#14818] refactor(preview)!: use base middleware](https://github.com/vitejs/vite/pull/14818)
-  - Middlewares added from the returned function in `configurePreviewServer` now does not have access to the `base` when comparing the `req.url` value. This aligns the behaviour with the dev server. You can check the `base` from the `configResolved` hook if needed.
+  - 通过 `configurePreviewServer` 返回的函数添加的中间件，在比较 `req.url` 的值时无法再访问 `base`。这一行为与开发服务器保持一致。如有需要，你可以在 `configResolved` 钩子中获取 `base`。
 - [[#14834] fix(types)!: expose httpServer with Http2SecureServer union](https://github.com/vitejs/vite/pull/14834)
-  - `http.Server | http2.Http2SecureServer` is now used instead of `http.Server` where appropriate.
+  - 在合适的位置，现在使用 `http.Server | http2.Http2SecureServer` 代替 `http.Server`。
 
 此外，还有其他一些只影响少数用户的破坏性变化。
 
