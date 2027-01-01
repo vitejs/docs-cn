@@ -403,7 +403,13 @@ import 'vite/client'
 import InlineWorker from './worker.js?worker&inline'
 ```
 
+<<<<<<< HEAD
 更多细节请见 [静态资源处理](./assets)。
+=======
+With `experimental.importAttributes` enabled, you can also import the contents of an asset as a UTF-8 string with `with { type: 'text' }` or as a `Uint8Array` with `with { type: 'bytes' }`.
+
+More details in [Static Asset Handling](./assets).
+>>>>>>> 18192f2efd19057ef4974c637504007088fa8ea8
 
 ## JSON {#json}
 
@@ -594,7 +600,24 @@ const modules = import.meta.glob('./dir/*.js', {
 })
 ```
 
+<<<<<<< HEAD
 #### 基础路径 {#base-path}
+=======
+#### Import Attributes
+
+With `experimental.importAttributes` enabled, use the `with` option to pass attributes to each generated import.
+
+```js
+const loadMessages = import.meta.glob('./messages/*.txt', {
+  import: 'default',
+  with: { type: 'text' },
+})
+
+const english = await loadMessages['./messages/en.txt']()
+```
+
+#### Base Path
+>>>>>>> 18192f2efd19057ef4974c637504007088fa8ea8
 
 你还可以使用 `base` 选项为导入提供基础路径:
 
@@ -648,24 +671,43 @@ const modules = import.meta.glob('./dir/module*.js', {
 和 [glob 导入](#glob-import) 类似，Vite 也支持带变量的动态导入。
 
 ```ts
-const module = await import(`./dir/${file}.js`)
+const module = await import(`./dir/${file}.js`, { with: { type: 'bytes' } })
 ```
 
 注意变量仅代表一层深的文件名。如果 `file` 是 `foo/bar`，导入将会失败。对于更进阶的使用详情，你可以使用 [glob 导入](#glob-import) 功能。
 
 另请注意，动态导入必须符合以下规则才能被打包：
 
+<<<<<<< HEAD
 - 导入语句必须以 `./`、`../` 或 `#` 开头：``import(`./dir/${foo}.js`)`` 有效，但 ``import(`${foo}.js`)`` 无效。
 - 导入语句必须以文件扩展名结尾：``import(`./dir/${foo}.js`)`` 有效，但 ``import(`./dir/${foo}`)`` 无效。
 - 导入到自身目录时，必须指定文件名模式：``import(`./prefix-${foo}.js`)`` 有效，但 ``import(`./${foo}.js`)`` 无效。
+=======
+- Imports must start with `./` or `../` or `#`: ``import(`./dir/${foo}.js`)`` is valid, but ``import(`${foo}.js`)`` is not.
+- Imports must end with a file extension: ``import(`./dir/${foo}.js`)`` is valid, but ``import(`./dir/${foo}`)`` is not.
+- Imports to the own directory must specify a file name pattern: ``import(`./prefix-${foo}.js`)`` is valid, but ``import(`./${foo}.js`)`` is not.
+- The `with` option is an object literal only containing string literal values
+>>>>>>> 18192f2efd19057ef4974c637504007088fa8ea8
 
 这些规则旨在防止意外导入不应打包的文件。例如，如果没有这些规则，`import(foo)` 会将文件系统中的所有内容都打包。
 
 ## WebAssembly {#webassembly}
 
+<<<<<<< HEAD
 Vite 支持以两种方式导入预编译的 `.wasm` 文件：只需要模块导出时，可以直接将其作为 [ES 模块](#esm-integration) 导入；需要显式控制实例化过程时，可以使用 [`?init`](#manual-initialization)。
 
 ### ESM 集成 {#esm-integration}
+=======
+Vite supports importing pre-compiled `.wasm` files in two ways: directly as an [ES module](#as-es-module) when you only need the module's exports, or with [source phase imports](#with-source-phase-import) when you need explicit control over instantiation.
+
+::: warning For SSR build, Node.js compatible runtimes are only supported
+
+Due to the lack of a universal way to load a file, the internal implementation for direct `.wasm` imports, source phase imports, and `.wasm?init` relies on the `node:fs` module. This means that these features will only work in Node.js compatible runtimes for SSR builds.
+
+:::
+
+### As ES Module
+>>>>>>> 18192f2efd19057ef4974c637504007088fa8ea8
 
 可以直接导入 `.wasm` 文件。Vite 会从二进制文件中读取模块的导入与导出、将其实例化，并将其导出重新暴露为具名 ES 模块导出：
 
@@ -691,11 +733,17 @@ export function add(a: number, b: number): number
 
 :::
 
+<<<<<<< HEAD
 ::: details 源阶段导入支持
 
 #### 源阶段导入 {#source-phase-imports}
 
 ESM 集成提案还为 `.wasm` 文件定义了 [源阶段导入](https://github.com/tc39/proposal-source-phase-imports)，它直接给出编译后的 [`WebAssembly.Module`](https://developer.mozilla.org/en-US/docs/WebAssembly/JavaScript_interface/Module) 而不进行实例化，将实例化完全交给你。这是掌控实例化过程的标准方式，待 [TypeScript 7.1](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-beta/#source-phase-imports) 发布稳定版后，它将成为 [`?init`](#manual-initialization) 的推荐替代方案：
+=======
+### With Source Phase Import
+
+The ESM Integration proposal also defines [source phase imports](https://github.com/tc39/proposal-source-phase-imports) for `.wasm` files, giving you the compiled [`WebAssembly.Module`](https://developer.mozilla.org/en-US/docs/WebAssembly/JavaScript_interface/Module) without instantiating it, leaving instantiation entirely to you. Note that this syntax requires TypeScript 7.1+.
+>>>>>>> 18192f2efd19057ef4974c637504007088fa8ea8
 
 ```js
 import source mod from './example.wasm'
@@ -725,11 +773,31 @@ const instance = await WebAssembly.instantiate(mod, {
 const mod = await import.source('./example.wasm')
 ```
 
-:::
+### Getting the URL
+
+If you need access to the URL to the Wasm file, use an [explicit URL import](./assets#explicit-url-imports) to resolve the asset:
+
+```js twoslash
+import 'vite/client'
+// ---cut---
+import wasmUrl from 'foo.wasm?url'
+
+const main = () => {
+  // use `wasmUrl`
+}
+
+main()
+```
+
+::: details Deprecated `.wasm?init`
 
 ### 手动初始化 {#manual-initialization}
 
+<<<<<<< HEAD
 当你需要控制模块实例化的时机和方式时，请使用 `?init` 导入。默认导出是一个初始化函数，它返回 [`WebAssembly.Instance`](https://developer.mozilla.org/en-US/docs/WebAssembly/JavaScript_interface/Instance) 实例对象的 Promise：
+=======
+Vite supports a non-standard `.wasm?init` import. The default export will be an initialization function that returns a Promise of the [`WebAssembly.Instance`](https://developer.mozilla.org/en-US/docs/WebAssembly/JavaScript_interface/Instance):
+>>>>>>> 18192f2efd19057ef4974c637504007088fa8ea8
 
 ```js twoslash
 import 'vite/client'
@@ -758,6 +826,7 @@ init({
 })
 ```
 
+<<<<<<< HEAD
 在生产构建中，体积小于 `assetsInlineLimit` 的 `.wasm` 文件将被内联为 base64 字符串。否则，它们将被视为 [静态资源](./assets)，并按需获取。
 
 ::: warning SSR 构建仅支持与 Node.js 兼容的运行时
@@ -787,6 +856,11 @@ main()
 ```
 
 ## Web Workers {#web-workers}
+=======
+:::
+
+## Web Workers
+>>>>>>> 18192f2efd19057ef4974c637504007088fa8ea8
 
 ### 通过构造器导入 {#import-with-constructors}
 
@@ -842,7 +916,7 @@ import MyWorker from './worker?worker&url'
 
 由于 Vite 的内部机制，为了部署 CSP 必须设置某些指令或配置。
 
-### [`'nonce-{RANDOM}'`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/Sources#nonce-base64-value)
+### [`'nonce-{RANDOM}'`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Content-Security-Policy/Sources#nonce-nonce_value)
 
 当设置了 [`html.cspNonce`](/config/shared-options#html-cspnonce) 时，Vite 会为任何 `<script>` 和 `<style>` 标签，以及样式表和模块预加载的 `<link>` 标签添加一个 nonce 属性。此外，当设置了这个选项时，Vite 会注入一个 meta 标签 (`<meta property="csp-nonce" nonce="PLACEHOLDER" />`)。
 
@@ -914,9 +988,6 @@ Vite 会为入口 chunk 和它们在打包出的 HTML 中的直接引入自动�
 
 在实际项目中，Rollup 通常会生成 “共用” chunk —— 被两个或以上的其他 chunk 共享的 chunk。与动态导入相结合，会很容易出现下面这种场景：
 
-<script setup>
-import graphSvg from '../images/graph.svg?raw'
-</script>
 <svg-image :svg="graphSvg" />
 
 在无优化的情境下，当异步 chunk `A` 被导入时，浏览器将必须请求和解析 `A`，然后它才能弄清楚它也需要共用 chunk `C`。这会导致额外的网络往返：
@@ -949,4 +1020,29 @@ Entry --> A ---> C
 
 请注意，此优化目前不适用于 CSS 和资源。更新资源时，引用它的代码块缓存会失效。不过，失效不会继续级联，导入该失效代码块的其他代码块不会失效。
 
+<<<<<<< HEAD
 要启用此功能，请将 [`build.chunkImportMap`](/config/build-options.md#build-chunkimportmap) 设置为 `true`。
+=======
+To enable this feature, set [`build.chunkImportMap`](/config/build-options.md#build-chunkimportmap) to `true`.
+
+<script setup>
+import { useRouter } from 'vitepress'
+import { watchPostEffect } from 'vue'
+import graphSvg from '../images/graph.svg?raw'
+
+const router = useRouter()
+const hashRedirects = new Map([
+  ['#esm-integration', '#as-es-module'],
+  ['#accessing-the-webassembly-module', '#getting-the-url'],
+])
+
+watchPostEffect(() => {
+  const hash = hashRedirects.get(router.route.hash)
+  if (typeof window !== 'undefined' && hash) {
+    void router.go(`${location.pathname}${location.search}${hash}`, {
+      replace: true,
+    })
+  }
+})
+</script>
+>>>>>>> 18192f2efd19057ef4974c637504007088fa8ea8

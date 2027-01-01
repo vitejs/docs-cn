@@ -91,6 +91,11 @@ export default defineConfig({
 
 ## preview.headers {#preview-headers}
 
+<<<<<<< HEAD
 - **类型：** `OutgoingHttpHeaders`
+=======
+- **Type:** `OutgoingHttpHeaders`
+- **Default:** [`server.headers`](./server-options#server-headers)
+>>>>>>> 18192f2efd19057ef4974c637504007088fa8ea8
 
 指明服务器返回的响应头。
