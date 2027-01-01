@@ -564,8 +564,13 @@ function versionCheckPlugin(): Plugin {
 
 可通过以下方式访问：
 
+<<<<<<< HEAD
 - `RenderedChunk`（例如在 `renderChunk` 和 `augmentChunkHash` 中）
 - `OutputChunk` 和 `OutputAsset`（例如在 `generateBundle` 和 `writeBundle` 中）
+=======
+- `RenderedChunk` (for example in `renderChunk`, `renderBundle`, and `augmentChunkHash`)
+- `OutputChunk` and `OutputAsset` (for example in `generateBundle` and `writeBundle`)
+>>>>>>> 18192f2efd19057ef4974c637504007088fa8ea8
 
 `viteMetadata` 提供:
 

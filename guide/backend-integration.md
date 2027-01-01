@@ -27,7 +27,11 @@
    })
    ```
 
+<<<<<<< HEAD
    如果你没有禁用 [module preload 的 polyfill](/config/build-options.md#build-polyfillmodulepreload)，你还需在你的入口处添加此 polyfill：
+=======
+   If you haven't disabled the [module preload polyfill](/config/build-options.md#build-modulepreload), you also need to import the polyfill in your entry
+>>>>>>> 18192f2efd19057ef4974c637504007088fa8ea8
 
    ```js
    // 在你应用的入口起始处添加此 polyfill

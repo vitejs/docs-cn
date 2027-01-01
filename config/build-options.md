@@ -48,6 +48,8 @@ type ResolveModulePreloadDependenciesFn = (
 
 `resolveDependencies` 函数会在每次动态导入时被调用，并包含其依赖的 chunk 列表。同时，它也会在入口 HTML 文件中导入每个 chunk 时被调用。你可以返回一个新的依赖数组，其中可以过滤掉或注入更多的依赖，或修改它们的路径。`deps` 路径是相对于 `build.outDir` 的。返回值应是对于 `build.outDir` 的相对路径。
 
+For JavaScript hosts, this callback runs before Rolldown computes chunk hashes. Paths may contain placeholders such as `!~{001}~`, which filename filters can match. Preserve placeholders in paths you return so Rolldown can resolve them.
+
 ```js twoslash
 /** @type {import('vite').UserConfig} */
 const config = {
@@ -64,7 +66,11 @@ modulePreload: {
 }
 ```
 
+<<<<<<< HEAD
 解析得到的依赖路径可以再在之后使用 [`experimental.renderBuiltUrl`](../guide/build.md#advanced-base-options) 更改。
+=======
+The resolved dependency paths can be further modified using the [`renderBuiltUrl` plugin hook or `experimental.renderBuiltUrl` config option](../guide/build.md#advanced-base-options).
+>>>>>>> 18192f2efd19057ef4974c637504007088fa8ea8
 
 ## build.polyfillModulePreload {#build-polyfillmodulepreload}
 

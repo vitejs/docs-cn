@@ -381,7 +381,11 @@ createServer()
 - **类型：** `boolean | 'extended'`
 - **默认值：** `true`（自 Vite 2.7 起默认启用）
 
+<<<<<<< HEAD
 限制为工作区 root 路径以外的文件的访问。
+=======
+Restrict serving files outside of [`server.fs.allow`](#server-fs-allow), which defaults to the workspace root.
+>>>>>>> 18192f2efd19057ef4974c637504007088fa8ea8
 
 设置为 `'extended'` 时，还会对插件所 `load` 的模块应用访问检查，以 `\0` 开头的模块 ID 除外。
 
@@ -389,7 +393,11 @@ createServer()
 
 - **类型：** `string[]`
 
+<<<<<<< HEAD
 限制哪些文件可以通过 `/@fs/` 路径提供服务。当 `server.fs.strict` 设置为 `true` 或 `'extended'` 时，访问此目录列表外的文件（由允许的文件导入的除外）将会返回 403 结果。
+=======
+Restrict which files the dev server can serve, both under the project root and through `/@fs/`. When `server.fs.strict` is set to `true` or `'extended'`, accessing files outside this directory list that aren't imported from an allowed file will result in a 403.
+>>>>>>> 18192f2efd19057ef4974c637504007088fa8ea8
 
 可以提供目录和文件。
 
@@ -473,7 +481,11 @@ export default defineConfig({
 - **类型：** `false | (sourcePath: string, sourcemapPath: string) => boolean`
 - **默认值：** `(sourcePath) => /(?:^|[\\/])node_modules(?:[\\/]|$)/.test(sourcePath)`
 
+<<<<<<< HEAD
 是否忽略服务器 sourcemap 中的源文件，用于填充 [`x_google_ignoreList` source map 扩展](https://developer.chrome.com/articles/x-google-ignore-list/)。
+=======
+Whether or not to ignore source files in the server sourcemap, used to populate the `ignoreList` source map field (formerly known as the [`x_google_ignoreList` source map extension](https://developer.chrome.com/articles/x-google-ignore-list/)).
+>>>>>>> 18192f2efd19057ef4974c637504007088fa8ea8
 
 对开发服务器来说，`server.sourcemapIgnoreList` 等价于 [`build.rolldownOptions.output.sourcemapIgnoreList`](https://rolldown.rs/reference/OutputOptions.sourcemapIgnoreList)。两个配置选项之间的区别在于，Rolldown 函数使用相对路径调用 `sourcePath`，而 `server.sourcemapIgnoreList` 使用绝对路径调用。在开发过程中，大多数模块的映射和源文件位于同一个文件夹中，因此 `sourcePath` 的相对路径就是文件名本身。在这些情况下，使用绝对路径更加方便。
 

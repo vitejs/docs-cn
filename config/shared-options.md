@@ -463,7 +463,13 @@ import type {
 
 是否支持从 `.json` 文件中进行按名导入。
 
+<<<<<<< HEAD
 ## json.stringify {#json-stringify}
+=======
+When import attributes are enabled, imports with `with { type: 'json' }` only expose the default export, regardless of this setting.
+
+## json.stringify
+>>>>>>> 18192f2efd19057ef4974c637504007088fa8ea8
 
 - **类型：** `boolean | 'auto'`
 - **默认值：** `'auto'`

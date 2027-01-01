@@ -96,6 +96,7 @@ const plugin = {
 }
 ```
 
+<<<<<<< HEAD
 目前，Oxc 转换器尚不支持对原生装饰器进行降级转换，因为我们仍在等待相关规范取得进展，详见 [oxc-project/oxc#9170](https://github.com/oxc-project/oxc/issues/9170)。
 
 :::: details 原生装饰器降级转换的临时解决方案
@@ -176,12 +177,19 @@ $ deno add -D npm:@rollup/plugin-swc npm:@swc/core
 ```
 
 :::
+=======
+::: info Standard Decorators support
+
+Before Oxc 0.164.0 / Rolldown 1.6.0 / Vite 8.4.6, standard decorators were not supported and this page suggested to use Babel or SWC plugins. Now it is supported and you can remove those plugins.
+
+Vite doesn't transform `.js` and `.mjs` files in dev by default. To use standard decorators in them, set [`oxc.include` and `oxc.exclude`](/config/shared-options#oxc):
+>>>>>>> 18192f2efd19057ef4974c637504007088fa8ea8
 
 ```js
-import swc from '@rollup/plugin-swc'
-import { defineConfig, withFilter } from 'vite'
+import { defineConfig } from 'vite'
 
 export default defineConfig({
+<<<<<<< HEAD
   // ...
   plugins: [
     withFilter(
@@ -197,10 +205,17 @@ export default defineConfig({
       { transform: { code: '@' } },
     ),
   ],
+=======
+  oxc: {
+    include: /\.m?[jt]sx?$/,
+    // Still skip .js and .mjs files in node_modules
+    exclude: /\/node_modules\/.*\.m?js$/,
+  },
+>>>>>>> 18192f2efd19057ef4974c637504007088fa8ea8
 })
 ```
 
-::::
+:::
 
 #### esbuild 回退机制 {#esbuild-fallbacks}
 
@@ -291,7 +306,62 @@ export default defineConfig({
 
 `output.manualChunks` 选项的对象形式不再支持。`output.manualChunks` 的函数形式已弃用。Rolldown 提供了更灵活的 [`codeSplitting`](https://rolldown.rs/reference/OutputOptions.codeSplitting) 选项。有关 `codeSplitting` 的更多详细信息，请参阅 Rolldown 的文档：[手动代码分割 - Rolldown](https://rolldown.rs/in-depth/manual-code-splitting)。
 
+<<<<<<< HEAD
 ### `build()` 抛出 `BundleError` {#build-throws-bundleerror}
+=======
+### Removed `build.rollupOptions.output.experimentalMinChunkSize` option
+
+The `build.rollupOptions.output.experimentalMinChunkSize` option is not supported anymore, and Rolldown has no option that merges small chunks in the same way (`codeSplitting.minSize` doesn't merge chunks, it only skips `groups` that are too small). If you used it to avoid many small files, you can use [`codeSplitting.inlineChunks`](https://rolldown.rs/in-depth/inline-chunks) (Vite 8.4.4+) instead. It copies small shared chunks into the chunks that import them.
+
+If your config still uses `build.rollupOptions`, rename it to `build.rolldownOptions` first. Vite ignores `rollupOptions` without a warning when both are set.
+
+For an app with a single HTML page, start with this config:
+
+```js
+import { defineConfig } from 'vite'
+
+export default defineConfig({
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          // Copy shared chunks smaller than 10 KiB (before minification)
+          // into the chunks that import them
+          inlineChunks: {
+            maxSize: 10 * 1024,
+            // Keep chunks with styles separate, because copying them
+            // can change which style rule wins
+            exclude:
+              /\.(css|scss|sass|less|styl|stylus|pcss|postcss|sss)(\?|$)/,
+          },
+          groups: [
+            // Keep the code needed at startup together
+            {
+              name: 'initial',
+              tags: ['$initial'],
+              includeDependenciesRecursively: false,
+            },
+          ],
+        },
+      },
+    },
+  },
+})
+```
+
+Your old `experimentalMinChunkSize` value does not carry over, so start with 10 KiB and compare how many files your pages load. The first page may load a few more files, so check other pages too.
+
+Some apps need a different config:
+
+- **Shared components with styles:** `exclude` keeps them in separate files. If your styles don't [depend on rule order](https://rolldown.rs/in-depth/inline-chunks#plugins), you can remove it, so that pages load fewer files.
+- **Existing `manualChunks` or `groups`:** `manualChunks` is ignored when `codeSplitting` is set. To keep a `manualChunks` function, add it as a group: `{ name: manualChunks }`. Put it and any vendor groups before the `initial` group, which otherwise takes the modules loaded at startup.
+- **Many small modules loaded with `import()`, such as icons:** `inlineChunks` does not merge them. If it's fine to load them all together, add a group for them after the `initial` group, e.g. `{ name: 'icons', test: /[\\/]icons[\\/]/, includeDependenciesRecursively: false }`.
+- **Multiple HTML pages:** remove the `initial` group. With it, every page would load the startup code of all pages.
+- **SSR or library builds:** these builds fail with this config, because they don't meet the [requirements of `inlineChunks`](https://rolldown.rs/in-depth/inline-chunks#usage). For an app with SSR, set these options in `environments.client.build.rolldownOptions` instead. Don't use this config for a library.
+- **A meta-framework, such as SvelteKit or React Router in framework mode:** this config can make the build fail. Refer to the framework's documentation for configuring how chunks are split.
+
+### `build()` Throws `BundleError`
+>>>>>>> 18192f2efd19057ef4974c637504007088fa8ea8
 
 _此更改仅影响 JS API 用户。_
 
